@@ -125,7 +125,8 @@ pytest -v
 
 ## Screenshots
 
-> Add screenshots of your running dashboard here before publishing to GitHub (e.g., store images in `docs/screenshots/`).
+<img width="1920" height="1080" alt="Screenshot (566)" src="https://github.com/user-attachments/assets/7d7a77d1-8fa0-4fa6-959f-ee3f441039ab" />
+
 
 - **Dashboard Overview & Normal Fleet Operation**: `![Dashboard Overview](docs/screenshots/dashboard-overview.png)`
 - **Simultaneous Multi-Fault Detection**: `![Multi-Fault View](docs/screenshots/multi-fault.png)`
