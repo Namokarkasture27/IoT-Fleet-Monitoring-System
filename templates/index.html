@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Fleet Connectivity Monitoring System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <circle cx="12" cy="20" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">FleetPulse IoT</div>
+          <div class="brand-subtitle">Connectivity Monitor</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Navigation">
+        <a href="#section-overview" class="nav-link active" data-section="section-overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#section-controls" class="nav-link" data-section="section-controls">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Simulation Controls</span>
+        </a>
+        <a href="#section-devices" class="nav-link" data-section="section-devices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Device Monitoring</span>
+        </a>
+        <a href="#section-charts" class="nav-link" data-section="section-charts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Charts &amp; Analytics</span>
+        </a>
+        <a href="#section-faults" class="nav-link" data-section="section-faults">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Fault Monitoring</span>
+        </a>
+        <a href="#section-mqtt" class="nav-link" data-section="section-mqtt">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>MQTT JSON Stream</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-meta">
+          <div><strong>Devices:</strong> D1, D2, D3</div>
+          <div><strong>Broker:</strong> Simulated MQTT</div>
+        </div>
+        <a href="/api/download/results" class="btn btn-outline btn-block" id="sidebar-download-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Results CSV
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>IoT Fleet Connectivity Monitoring System</h1>
+            <p class="subtitle">Real-time heartbeat, telemetry, and MQTT topic validation for devices D1–D3</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sim-pill" id="sim-status-pill">
+            <span class="dot" id="sim-status-dot"></span>
+            <span id="sim-status-text">Paused</span>
+            <span class="step-divider">|</span>
+            <span>Step <strong id="sim-step-count">1</strong></span>
+          </div>
+          <a href="/api/download/results" class="btn btn-primary" id="header-download-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Toast Notification -->
+        <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Summary Cards -->
+        <section id="section-overview" class="summary-grid" aria-label="Fleet Summary">
+          <article class="summary-card">
+            <div class="card-icon icon-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <div class="card-label">Total Devices</div>
+              <div class="card-value" id="card-total-devices">3</div>
+            </div>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-icon icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="card-label">Online Devices</div>
+              <div class="card-value text-green" id="card-online-devices">3</div>
+            </div>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-icon icon-red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div>
+              <div class="card-label">Offline Devices</div>
+              <div class="card-value text-red" id="card-offline-devices">0</div>
+            </div>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-icon icon-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="card-label">Devices with Faults</div>
+              <div class="card-value text-amber" id="card-fault-devices">0</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Simulation Controls Panel -->
+        <section id="section-controls" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Simulation Controls &amp; Fault Injection</h2>
+              <p class="panel-desc">Control the fixed-step simulation loop, configure timeout thresholds, and inject faults independently or simultaneously.</p>
+            </div>
+            <div class="threshold-form">
+              <label>
+                Heartbeat Timeout (s)
+                <input type="number" id="input-hb-timeout" min="1" max="30" value="4" />
+              </label>
+              <label>
+                Telemetry Timeout (s)
+                <input type="number" id="input-tel-timeout" min="1" max="30" value="4" />
+              </label>
+              <button class="btn btn-outline" id="btn-apply-config" type="button">Apply Thresholds</button>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-group">
+              <div class="group-title">Simulation Engine</div>
+              <div class="btn-row">
+                <button class="btn btn-success" id="btn-start" type="button">Start Simulation</button>
+                <button class="btn btn-secondary" id="btn-stop" type="button">Stop Simulation</button>
+                <button class="btn btn-outline" id="btn-step" type="button">Step (+1s)</button>
+                <button class="btn btn-outline-danger" id="btn-reset" type="button">Reset Simulation</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">
+                Fault Injection
+                <label class="target-select-wrap">
+                  Target Device:
+                  <select id="target-device-select">
+                    <option value="D1">D1</option>
+                    <option value="D2">D2</option>
+                    <option value="D3">D3</option>
+                  </select>
+                </label>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-danger" id="btn-fault-disconnect" type="button">Simulate Device Disconnection</button>
+                <button class="btn btn-warning" id="btn-fault-telemetry" type="button">Simulate Missing Telemetry</button>
+                <button class="btn btn-purple" id="btn-fault-topic" type="button">Simulate Incorrect MQTT Topic</button>
+                <button class="btn btn-dark-outline" id="btn-fault-multi" type="button">Simulate Multi-Fault</button>
+                <button class="btn btn-primary" id="btn-restore-normal" type="button">Restore Normal Operation</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Device Monitoring Table -->
+        <section id="section-devices" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Device Monitoring Table</h2>
+              <p class="panel-desc">Connection status (heartbeat) and telemetry status (sensor readings) are tracked independently.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Device ID</th>
+                  <th>Connection Status</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                  <th>Last Heartbeat</th>
+                  <th>Last Telemetry</th>
+                  <th>MQTT Topic</th>
+                  <th>Fault Status</th>
+                </tr>
+              </thead>
+              <tbody id="device-table-body">
+                <!-- Populated dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section id="section-charts" class="charts-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Device Status &amp; Fault Counts</h2>
+                <p class="panel-desc">Live distribution of healthy vs faulty devices and cumulative fault detections.</p>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="fault-bar-chart" width="520" height="250"></canvas>
+            </div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Fleet Connectivity Timeline</h2>
+                <p class="panel-desc">Online, offline, and faulty device counts across recent simulation steps.</p>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="timeline-chart" width="520" height="250"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- Fault Monitoring Section -->
+        <section id="section-faults" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Fault Monitoring Log</h2>
+              <p class="panel-desc">Detected connectivity, telemetry, and MQTT topic faults with timestamps and descriptions.</p>
+            </div>
+            <a href="/api/download/faults" class="btn btn-outline">Download Faults CSV</a>
+          </div>
+          <div id="fault-log-container" class="fault-list">
+            <div class="empty-state">No faults detected. All fleet devices are operating normally.</div>
+          </div>
+        </section>
+
+        <!-- Live MQTT JSON Message Stream -->
+        <section id="section-mqtt" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Simulated MQTT JSON Messages</h2>
+              <p class="panel-desc">Latest JSON payloads published by D1, D2, and D3 to the in-memory MQTT broker.</p>
+            </div>
+          </div>
+          <div id="mqtt-stream-container" class="mqtt-stream">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

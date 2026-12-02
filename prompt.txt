@@ -1,0 +1,19 @@
+Project: IoT-Based Fleet Connectivity Monitoring System
+
+Goal:
+Build a complete, beginner-friendly IoT Fleet Connectivity Monitoring System with an interactive web dashboard using Python, Flask, HTML, CSS, JavaScript, JSON (simulated MQTT pub/sub messages), and CSV storage.
+
+Simulated Fleet Devices:
+- D1, D2, D3 generating heartbeats, temperature, humidity, MQTT topic, and timestamp.
+
+Independent Monitoring Modules:
+1. Heartbeat Monitoring -> detects stopped heartbeats and marks device OFFLINE after timeout.
+2. Telemetry Monitoring -> detects connected devices that stop sending sensor readings and marks them MISSING_TELEMETRY without marking them OFFLINE.
+3. MQTT Topic Validation -> compares incoming topics with expected device topics and marks mismatches as TOPIC_MISMATCH.
+
+Scenarios Supported:
+1. Normal operation of all three devices.
+2. Device disconnection (OFFLINE).
+3. Connected device stopping sensor transmission (MISSING_TELEMETRY).
+4. Incorrect MQTT topic (TOPIC_MISMATCH).
+5. Multiple faults occurring simultaneously, testable independently and repeatedly.
