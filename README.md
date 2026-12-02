@@ -126,8 +126,15 @@ pytest -v
 ## Screenshots
 
 <img width="1920" height="1080" alt="Screenshot (566)" src="https://github.com/user-attachments/assets/7d7a77d1-8fa0-4fa6-959f-ee3f441039ab" />
+<img width="1920" height="1080" alt="Screenshot (568)" src="https://github.com/user-attachments/assets/da0dcad2-63a6-4c99-b97f-b260b9464862" />
+
 
 
 - **Dashboard Overview & Normal Fleet Operation**: `![Dashboard Overview](docs/screenshots/dashboard-overview.png)`
 - **Simultaneous Multi-Fault Detection**: `![Multi-Fault View](docs/screenshots/multi-fault.png)`
 - **Charts & Fault Monitoring Log**: `![Charts and Fault Log](docs/screenshots/charts-faults.png)`
+
+- ## Team Members
+- Ananya Singh
+- Rakshanda Karanje
+- Kartik Suttraway 
