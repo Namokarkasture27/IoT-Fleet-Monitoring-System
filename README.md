@@ -137,4 +137,3 @@ pytest -v
 - ## Team Members
 - Ananya Singh
 - Rakshanda Karanje
-- Kartik Suttraway 
